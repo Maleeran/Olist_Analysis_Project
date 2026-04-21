@@ -1,0 +1,99 @@
+Olist E-Commerce Analysis Project
+==================================================
+
+Olist_Analysis_Project/
+├── data/
+│   ├── raw/                          # 原始 CSV 数据文件 (需从 Kaggle 下载)
+│   │   └── README_DATA.md            # 数据下载指南
+│   ├── processed/                    # 处理后的数据
+│   └── external/                     # 外部数据源
+│
+├── sql/
+│   ├── create_tables.sql             # PostgreSQL 建表脚本 (9张表)
+│   ├── feature_engineering.sql       # 特征工程 SQL (RFM、宽表等)
+│   └── business_metrics.sql          # 业务指标查询 (8个分析场景)
+│
+├── notebooks/
+│   ├── 01_exploratory_data_analysis.ipynb    # EDA: 数据探索与可视化
+│   ├── 02_rfm_clustering.ipynb               # RFM 客户分群与 K-Means 聚类
+│   └── 03_churn_prediction_model.ipynb       # 复购预测模型与 SHAP 解释
+│
+├── src/
+│   ├── __init__.py                   # 包初始化
+│   ├── data_loader.py                # 数据加载模块 (支持9个CSV)
+│   ├── preprocessing.py              # 数据预处理 (清洗、RFM、特征工程)
+│   ├── model_training.py             # 模型训练 (RF/GB/XGBoost + SHAP)
+│   └── visualization.py              # 可视化工具 (Matplotlib/Seaborn)
+│
+├── scripts/
+│   ├── __init__.py                   # 包初始化
+│   ├── export_powerbi_data.py        # PowerBI 数据导出脚本
+│   └── generate_structure.py         # 项目结构生成工具
+│
+├── reports/
+│   ├── figures/                      # 生成的可视化图表
+│   │   ├── sales_trend.png           # 销售趋势图
+│   │   ├── geographic_distribution.png  # 地理分布图
+│   │   ├── category_analysis.png     # 品类分析图
+│   │   ├── rfm_distribution.png      # RFM 分布图
+│   │   ├── customer_segments.png     # 客户分群饼图
+│   │   ├── delivery_analysis.png     # 物流分析图
+│   │   ├── order_status_distribution.png  # 订单状态分布
+│   │   ├── monthly_order_trends.png  # 月度订单趋势
+│   │   ├── customer_state_distribution.png  # 客户州分布
+│   │   ├── product_category_distribution.png  # 产品类别分布
+│   │   ├── review_score_distribution.png  # 评分分布
+│   │   ├── monthly_rating_trend.png  # 月度评分趋势
+│   │   ├── payment_type_distribution.png  # 支付方式分布
+│   │   ├── rfm_3d_scatter.png        # RFM 三维散点图
+│   │   ├── elbow_method.png          # 肘部法则图
+│   │   ├── kmeans_clusters.png       # K-Means 聚类结果
+│   │   ├── roc_curve_comparison.png  # ROC 曲线对比
+│   │   ├── confusion_matrix.png      # 混淆矩阵
+│   │   ├── shap_analysis.png         # SHAP 分析图
+│   │   ├── shap_summary.png          # SHAP Summary Plot
+│   │   ├── shap_importance.png       # SHAP 特征重要性
+│   │   ├── shap_dependence.png       # SHAP 依赖图
+│   │   └── feature_importance.png    # 特征重要性排名
+│   └── analysis_summary.txt          # 分析摘要报告
+│
+├── powerbi/
+│   ├── POWERBI_GUIDE.md              # PowerBI 仪表盘设计指南
+│   ├── monthly_sales.csv             # 月度销售汇总 (导出)
+│   ├── customer_rfm.csv              # 客户 RFM 分群 (导出)
+│   ├── category_analysis.csv         # 品类分析 (导出)
+│   ├── geographic_distribution.csv   # 地域分布 (导出)
+│   ├── review_analysis.csv           # 评价分析 (导出)
+│   ├── delivery_analysis.csv         # 物流分析 (导出)
+│   ├── payment_analysis.csv          # 支付分析 (导出)
+│   └── olist_dashboard.pbix          # PowerBI 源文件 (待创建)
+│
+├── models/                           # 训练好的模型 (运行时生成)
+│   ├── xgboost_model.pkl
+│   ├── random_forest_model.pkl
+│   └── gradient_boosting_model.pkl
+│
+├── main.py                           # 主运行脚本 (一键执行)
+├── requirements.txt                  # Python 依赖包列表
+├── .gitignore                        # Git 忽略配置
+├── .env.example                      # 环境变量模板
+├── README.md                         # 项目主文档 (完整说明)
+├── PROJECT_SUMMARY.md                # 项目完成总结
+└── PROJECT_STRUCTURE.txt             # 项目结构树 (本文件)
+
+==================================================
+总计: 
+  - 4 个 Python 核心模块
+  - 3 个 Jupyter Notebooks
+  - 3 个 SQL 脚本
+  - 2 个辅助脚本
+  - 5 个 Markdown 文档
+  - 7 个 PowerBI 数据集
+  - 预计 25+ 可视化图表
+  
+技术栈:
+  ✓ SQL (PostgreSQL)
+  ✓ Python (Pandas, Sklearn, XGBoost, SHAP)
+  ✓ PowerBI
+  ✓ Jupyter Notebook
+  ✓ Git 版本控制
