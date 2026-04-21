@@ -32,7 +32,8 @@ class Visualizer:
         plt.rcParams['axes.unicode_minus'] = False
         
         # 设置样式
-        sns.set_style("whitegrid")
+        sns.set_theme(style='whitegrid', font='SimHei')
+        plt.rcParams['axes.unicode_minus'] = False # 依然需要这句解决负号问题
         plt.style.use('seaborn-v0_8-whitegrid')
     
     def plot_sales_trend(
@@ -235,7 +236,7 @@ class Visualizer:
         
         plt.figure(figsize=(12, 8))
         
-        colors = ['#2E86AB', '#A23B72', '#F18F01', '#C73E1D', '#6A4C93', '#1B998B']
+        colors = ['#8D99AE','#2E86AB', '#A23B72', '#F18F01', '#C73E1D', '#6A4C93', '#1B998B' ]
         
         wedges, texts, autotexts = plt.pie(
             segment_counts.values,
@@ -243,7 +244,7 @@ class Visualizer:
             autopct='%1.1f%%',
             colors=colors[:len(segment_counts)],
             startangle=90,
-            textprops={'fontsize': 10}
+            textprops={'fontsize': 10, 'fontfamily': 'SimHei'}    
         )
         
         # 美化百分比文本
